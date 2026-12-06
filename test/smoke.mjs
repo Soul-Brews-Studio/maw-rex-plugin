@@ -52,6 +52,8 @@ let rows = json(r.out);
 check("contract ls is a list", Array.isArray(rows) && rows.length === 4, r.out);
 check("contract rows have id and name", rows?.every(x => typeof x.id === "string" && x.id && typeof x.name === "string"), r.out);
 check("block without label is named by its session", rows?.find(x => x.id === "block:00c1")?.name === "solo", r.out);
+check("contract name is session/label", rows?.find(x => x.id === "block:00b2")?.name === "work/agent", r.out);
+check("every contract name resolves back to its row", rows?.every(x => json(run(["resolve", x.name, "--json"], C).out)?.matches?.[0]?.id === x.id), r.out);
 check("layout order kept", rows?.[0]?.id === "block:00b1" && rows?.[1]?.id === "block:00b2", r.out);
 
 // resolve
