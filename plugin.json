@@ -1,0 +1,20 @@
+{
+  "name": "rex",
+  "version": "0.1.0",
+  "tier": "extra",
+  "runtime": "bun-dev",
+  "target": "js",
+  "entry": "index.mjs",
+  "cli": {
+    "command": "rex",
+    "help": "maw rex <ls|resolve|hey|peek> [--json] — Rex terminal multiplexer blocks as a maw backend",
+    "interactive": true
+  },
+  "sdk": "^1.0.0",
+  "description": "Rex (Superlogical) blocks as a maw backend: ls, resolve, hey, peek",
+  "license": "MIT",
+  "schemaVersion": 1,
+  "backend": {
+    "verbs": ["ls", "resolve", "hey", "peek"]
+  }
+}
