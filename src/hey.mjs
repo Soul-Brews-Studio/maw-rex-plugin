@@ -23,7 +23,7 @@ export function hey(argv) {
   const hit = locate(target);
   if (hit.ambiguous) {
     console.error(`maw rex hey: "${clean(target)}" matches ${hit.candidates.length} blocks, so nothing was sent`);
-    for (const c of hit.candidates.slice(0, 10)) console.error(`  maw rex hey ${c.id} …   (${c.session}/${c.name})`);
+    for (const c of hit.candidates.slice(0, 10)) console.error(`  maw rex hey ${c.id} …   (${c.name})`);
     return 1;
   }
   if (!hit.found) {
@@ -33,11 +33,11 @@ export function hey(argv) {
   }
   const { id, session, name, source } = hit.match;
   if (dry) {
-    console.log(`dry run: would type ${text.length} chars + Enter → ${id} (${session}/${name}); nothing was sent`);
+    console.log(`dry run: would type ${text.length} chars + Enter → ${id} (${name}); nothing was sent`);
     return 0;
   }
   rex(["send", "-b", id], { input: text });
   rex(["send-key", "-b", id, "enter"]);
-  console.log(`▸ typed ${text.length} chars + Enter → ${id} (${session}/${name}) [${source}]`);
+  console.log(`▸ typed ${text.length} chars + Enter → ${id} (${name}) [${source}]`);
   return 0;
 }

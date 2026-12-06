@@ -25,7 +25,7 @@ export function peek(argv) {
   const hit = locate(target);
   if (hit.ambiguous) {
     console.error(`maw rex peek: "${clean(target)}" matches ${hit.candidates.length} blocks`);
-    for (const c of hit.candidates.slice(0, 10)) console.error(`  maw rex peek ${c.id}   (${c.session}/${c.name})`);
+    for (const c of hit.candidates.slice(0, 10)) console.error(`  maw rex peek ${c.id}   (${c.name})`);
     return 1;
   }
   if (!hit.found) {
@@ -34,7 +34,7 @@ export function peek(argv) {
     return 1;
   }
   const screen = rex(["capture", "-b", hit.match.id, "--trim"]).replace(/\n$/, "").split("\n");
-  console.log(`── ${hit.match.session}/${hit.match.name}  ${hit.match.id}`);
+  console.log(`── ${hit.match.name}  ${hit.match.id}`);
   for (const line of screen.slice(-lines)) console.log(clean(line));
   return 0;
 }

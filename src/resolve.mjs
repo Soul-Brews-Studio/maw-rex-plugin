@@ -20,7 +20,9 @@ const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 export function row(b, source) {
   return {
     id: b.id,
-    name: b.label || b.session,
+    // Rex labels every new block "shell", so a bare label names nothing:
+    // the session label carries the name. session/label is also a valid target.
+    name: b.label ? `${b.session}/${b.label}` : b.session,
     session: b.session,
     window: b.window,
     kind: b.flavor,
@@ -81,8 +83,8 @@ export function resolveVerb(argv) {
   }
   for (const m of matches) {
     console.log(hit.found
-      ? `${m.session}/${m.name}  ${m.id}  [${m.source}]`
-      : `${m.session}/${m.name}  ${m.id}  (ambiguous)`);
+      ? `${m.name}  ${m.id}  [${m.source}]`
+      : `${m.name}  ${m.id}  (ambiguous)`);
   }
   return 0;
 }
